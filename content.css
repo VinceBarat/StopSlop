@@ -1,0 +1,147 @@
+/* StopSlop — Content styles injected into LinkedIn */
+
+/* ============================================
+   SLOP SCORE OVERLAYS
+   ============================================ */
+
+/* Badge shown on flagged posts */
+.stopslop-badge {
+  position: absolute;
+  top: 8px;
+  right: 85px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  transition: opacity 0.2s ease;
+}
+
+.stopslop-badge:hover .stopslop-tooltip {
+  display: block;
+}
+
+.stopslop-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  padding: 8px 10px;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  z-index: 200;
+}
+
+.stopslop-tooltip-signal {
+  display: block;
+  padding: 2px 0;
+  color: #bbb;
+}
+
+.stopslop-tooltip-signal::before {
+  content: "• ";
+  color: #ff6b6b;
+}
+
+/* ============================================
+   HIGHLIGHT LEVELS (red intensity by score)
+   ============================================ */
+
+.stopslop-highlight {
+  position: relative;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Low suspicion: warm tint */
+.stopslop-score-low {
+  background-color: rgba(255, 100, 80, 0.06) !important;
+}
+.stopslop-score-low > .stopslop-badge {
+  background: rgba(255, 120, 90, 0.15);
+  color: #c0503a;
+}
+
+/* Medium suspicion: noticeable red */
+.stopslop-score-mid {
+  background-color: rgba(255, 70, 50, 0.12) !important;
+}
+.stopslop-score-mid > .stopslop-badge {
+  background: rgba(255, 80, 60, 0.2);
+  color: #b03020;
+}
+
+/* High suspicion: strong red */
+.stopslop-score-high {
+  background-color: rgba(230, 40, 30, 0.18) !important;
+}
+.stopslop-score-high > .stopslop-badge {
+  background: rgba(230, 40, 30, 0.25);
+  color: #901a12;
+}
+
+/* ============================================
+   HIDDEN POSTS
+   ============================================ */
+
+.stopslop-hidden {
+  display: none !important;
+}
+
+/* ============================================
+   PROMOTED / AD POSTS
+   ============================================ */
+
+.stopslop-ad-removed {
+  display: none !important;
+}
+
+/* ============================================
+   ANALYZING STATE
+   ============================================ */
+
+.stopslop-analyzing {
+  position: relative;
+}
+
+.stopslop-analyzing::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 100, 80, 0.04) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: stopslop-scan 1.5s ease-in-out infinite;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+@keyframes stopslop-scan {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
